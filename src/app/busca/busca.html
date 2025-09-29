@@ -1,0 +1,36 @@
+<div class="container">
+  <h2>Buscar Deputados</h2>
+
+  <form [formGroup]="form" (ngSubmit)="buscar()">
+    <input type="text" placeholder="Digite o nome do deputado" formControlName="nome" />
+    <button type="submit">Buscar</button>
+  </form>
+
+  @if (form.controls['nome'].invalid && form.controls['nome'].touched) {
+  <div class="erro">
+    @if (form.controls['nome'].errors?.['required']) {
+    O nome é obrigatório.
+    }
+    @if (form.controls['nome'].errors?.['minlength']) {
+    Digite pelo menos 2 caracteres.
+    }
+  </div>
+  }
+
+
+  @if (erro) {
+  <p class="erro">{{ erro }}</p>
+  }
+
+  @if (deputados.length > 0) {
+  <ul>
+    @for(dep of deputados; track dep.id) {
+    <p><strong>{{dep.nome}}</strong></p>
+    <p><img [src]="dep.urlFoto" alt=""></p>
+    <p>{{dep.siglaPartido}} - {{dep.siglaUf}}</p>
+}
+  </ul>
+  } @else {
+  <p>Nenhum deputado encontrado.</p>
+  }
+</div>
